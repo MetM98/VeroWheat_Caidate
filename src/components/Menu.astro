@@ -1,0 +1,72 @@
+---
+const pizzas = [
+  {
+    name: "La Contemporanea",
+    description: "Datterino giallo, stracciatella di bufala, tonno affinato al pistacchio e zest di limone.",
+    price: "16€",
+    image: "https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&q=80&w=800",
+    badge: "Pluripremiata"
+  },
+  {
+    name: "Oro di Caidate",
+    description: "Fiordilatte campano, fiori di zucca freschi, acciughe del Cantabrico e granella di nocciole.",
+    price: "14€",
+    image: "https://images.unsplash.com/photo-1574071318508-1cdbad80ad38?auto=format&fit=crop&q=80&w=800"
+  },
+  {
+    name: "Sinfonia di Grani",
+    description: "Impasto ai 7 cereali, burrata pugliese, crudo di Parma 24 mesi e fichi caramellati.",
+    price: "15€",
+    image: "https://images.unsplash.com/photo-1541745537411-b8046dc6d66c?auto=format&fit=crop&q=80&w=800"
+  }
+];
+---
+<section id="menu" class="py-24 bg-wheat-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="font-serif text-4xl md:text-5xl text-charcoal mb-4">I Nostri Capolavori</h2>
+      <p class="text-wheat-800 uppercase tracking-[0.2em] text-sm font-bold">L'eccellenza in ogni spicchio</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+      {pizzas.map((pizza) => (
+        <div class="group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all transform hover:-translate-y-2">
+          <div class="relative h-64 overflow-hidden">
+            <img 
+              src={pizza.image} 
+              alt={pizza.name} 
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+            />
+            {pizza.badge && (
+              <span class="absolute top-4 left-4 bg-wheat-500 text-white text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">
+                {pizza.badge}
+              </span>
+            )}
+          </div>
+          <div class="p-8">
+            <div class="flex justify-between items-start mb-4">
+              <h3 class="font-serif text-2xl text-charcoal">{pizza.name}</h3>
+              <span class="text-wheat-600 font-bold">{pizza.price}</span>
+            </div>
+            <p class="text-charcoal/70 font-light leading-relaxed mb-6">
+              {pizza.description}
+            </p>
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-tighter text-olive">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+              </svg>
+              Disponibile Senza Glutine
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+    
+    <div class="mt-16 text-center">
+      <p class="text-charcoal/60 italic mb-8 italic">Il nostro menù segue la stagionalità degli ingredienti.</p>
+      <a href="#" class="inline-block border-b-2 border-wheat-500 text-charcoal font-bold pb-1 hover:text-wheat-600 transition-colors uppercase tracking-widest text-sm">
+        Scarica il Menù Completo (PDF)
+      </a>
+    </div>
+  </div>
+</section>
